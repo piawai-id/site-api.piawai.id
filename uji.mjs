@@ -78,11 +78,11 @@ const kirim = async (path, data, token, asal) => {
 };
 const cek = (label, mau, r) => { if (r.kode !== mau) { gagal++; console.log("GAGAL", label, r.kode, r.msg); } else console.log("OK   ", label, r.kode); return r; };
 env.DB_SSO.s.exec("DELETE FROM percobaan");
-const state = "a".repeat(32), asalN = "https://niaga.cenil.id";
+const state = "a".repeat(32), asalN = "https://niaga.piawai.id";
 const red = cek("otorisasi", 200, await kirim("/sso/auth/otorisasi", { klien: "niaga", state }, A)).data[0].redirect;
 const kode = /#sso=([^&]+)&state=/.exec(red)[1];
 cek("kode bukan token", 401, await panggil("/niaga/produk/table", null, kode));
-cek("tukar asal lain", 403, await kirim("/sso/auth/tukar", { klien: "niaga", kode }, null, "https://akademi.cenil.id"));
+cek("tukar asal lain", 403, await kirim("/sso/auth/tukar", { klien: "niaga", kode }, null, "https://akademi.piawai.id"));
 cek("tukar aplikasi lain", 401, await kirim("/sso/auth/tukar", { klien: "akademi", kode }));
 const T = cek("tukar", 200, await kirim("/sso/auth/tukar", { klien: "niaga", kode }, null, asalN)).data[0].token;
 cek("kode sekali pakai", 401, await kirim("/sso/auth/tukar", { klien: "niaga", kode }, null, asalN));
