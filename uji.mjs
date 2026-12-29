@@ -66,7 +66,7 @@ await uji("operator angkat admin", 403, "/sso/pengguna/create", { ...baru, email
 await uji("pengguna hanya lihat diri", 404, "/sso/pengguna/read/1", null, M);
 await panggil(`/sso/akses/update/${ak.data[0].id}`, { status: "Dicabut" }, A);
 await uji("akses dicabut", 403, "/akademi/kursus/table", null, M);
-await uji("tanpa token", 401, "/akademi/kursus/table");
+await uji("tanpa token", 401, "/akademi/peserta/table");
 await uji("kolom asing", 400, "/akademi/kursus/create", { nama: "x", "a\"b": 1 }, A);
 await uji("login di niaga", 404, "/niaga/auth/login", { email: "a", password: "b" });
 for (let i = 0; i < 5; i++) await panggil("/sso/auth/login", { email: "admin@contoh.id", password: "salah" });

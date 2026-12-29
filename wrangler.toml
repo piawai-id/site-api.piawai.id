@@ -1,4 +1,6 @@
-name = "cf-api"
+name = "site-api-piawai-id"
+routes = [{ pattern = "api.piawai.id", custom_domain = true }]
+workers_dev = true
 main = "index.js"
 compatibility_date = "2024-09-23"
 # Rahasia (minimal 32 karakter):  npx wrangler secret put JWT_SECRET
@@ -7,14 +9,14 @@ compatibility_date = "2024-09-23"
 [[d1_databases]]
 binding = "DB_SSO"
 database_name = "sso"
-database_id = "cc70e8d7-e75b-4165-bc6f-5894dfd30582"
+database_id = "930b7a28-3a69-43b8-8aeb-76ecf30dec2d"
 
 [[d1_databases]]
 binding = "DB_AKADEMI"
 database_name = "akademi"
-database_id = "a26fce04-5a42-4822-bbd8-b94763db6677"
+database_id = "83e30887-9c40-452c-b077-db8ae23f3a0b"
 
 [[d1_databases]]
 binding = "DB_NIAGA"
 database_name = "niaga"
-database_id = "e62706c7-46fc-4892-b3a6-5346c6b52809"
+database_id = "b8b5f17f-20c5-4f46-bd29-db81d1d1bdb5"
